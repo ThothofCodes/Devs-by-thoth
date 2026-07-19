@@ -1,0 +1,91 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Turborepo
+.turbo/
+
+# Environment variables (secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Secrets and private keys
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+*.secret
+*.credentials
+*.jks
+*.keystore
+secrets.json
+credentials.json
+service-account*.json
+
+# Lock files (optional — uncomment if you don't want to track them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# MongoDB local data
+.mongo/data/
+
+# Freebuff Desktop
+.freebuff/
+
+# IDEs
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# Testing
+coverage/
+.nyc_output/
+playwright-report/
+
+# Misc
+.vercel/
+.eslintcache
+
+# Package manager caches
+.npm/
+.yarn/
+.pnp.*
+.yarnrc.yml
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Docker
+docker-compose.override.yml

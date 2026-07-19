@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+  Devs by Thoth — "Cyber-Mythology" design tokens.
+
+  Palette is sampled directly from the provided brand mark (the ibis/raven
+  glyph — see apps/web/public/logo-full.png) rather than invented: navy
+  background and gold eye were picked with a pixel sampler at the exact
+  values below, so the site reads as one piece with the logo instead of
+  a differently-colored shell it happens to sit in. Orbitron (display)
+  and Inter (body) per the brand brief; a monospace utility face carries
+  nav items, eyebrows, and labels to keep a third, code-flavored register
+  distinct from both.
+*/
+@theme inline {
+  --font-display: var(--font-orbitron), ui-sans-serif, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-base), ui-monospace, monospace;
+
+  /* Sampled from logo background, corner pixels: #000b20 */
+  --color-obsidian: #000b20;
+  --color-obsidian-raised: #0b1a33;
+  --color-papyrus: #e8dcc4;
+  --color-papyrus-dim: #a89c84;
+
+  /* Sampled from the glyph's eye: ~#ffc850. Deepened slightly for
+     resting fills so bright text/icons still have somewhere to go on
+     hover — see gold-bright below, which is the untouched sampled value. */
+  --color-gold: #e0a942;
+  --color-gold-bright: #ffc850;
+
+  /* Sampled from the bird's linework: bright highlight ~#1beed3,
+     the more muted mid-tone used in the wordmark ~#2fa7b5, and a
+     deep shadow tone from the darker feather strokes ~#155163. */
+  --color-teal-bright: #1beed3;
+  --color-teal: #2fa7b5;
+  --color-teal-deep: #155163;
+
+  /* Not in the source logo — kept from the scribal-materials concept
+     (red ochre / carnelian ink) as the one semantic "danger" color. */
+  --color-carnelian: #c04a34;
+  --color-destructive: #c04a34;
+  --color-destructive-foreground: #e8dcc4;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-papyrus);
+  font-family: var(--font-body);
+}
+
+/* Visible keyboard focus everywhere — WCAG 2.1 AA, not optional. */
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/*
+  Signature element: a reed-pen stroke that draws itself once, on load,
+  beneath the hero headline — Thoth's own instrument, and the one bold
+  animated moment on the page. pathLength="1" is set on the <path> in
+  JSX so this dasharray/dashoffset math works regardless of actual path
+  geometry.
+*/
+.scribe-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke 1.1s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Nav links reuse the same stroke motif as a simple underline-draw. */
+.stroke-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.stroke-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--color-gold-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.stroke-underline:hover::after,
+.stroke-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribe-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .stroke-underline::after {
+    transition: none;
+  }
+}
