@@ -46,14 +46,46 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
+/* ── Dark theme (default) ── */
+html.dark,
+html:not(.light) {
   color-scheme: dark;
+  --color-obsidian: #000b20;
+  --color-obsidian-raised: #0b1a33;
+  --color-papyrus: #e8dcc4;
+  --color-papyrus-dim: #a89c84;
+  --color-gold: #e0a942;
+  --color-gold-bright: #ffc850;
+  --color-teal-bright: #1beed3;
+  --color-teal: #2fa7b5;
+  --color-teal-deep: #155163;
+  --color-carnelian: #c04a34;
+  --color-destructive: #c04a34;
+  --color-destructive-foreground: #e8dcc4;
+}
+
+/* ── Light theme ── */
+html.light {
+  color-scheme: light;
+  --color-obsidian: #f7f3ed;
+  --color-obsidian-raised: #ede6d9;
+  --color-papyrus: #1a1510;
+  --color-papyrus-dim: #5c5244;
+  --color-gold: #c7921e;
+  --color-gold-bright: #d4a32a;
+  --color-teal-bright: #0d9b84;
+  --color-teal: #1a7a6e;
+  --color-teal-deep: #2fa7b5;
+  --color-carnelian: #b53b28;
+  --color-destructive: #b53b28;
+  --color-destructive-foreground: #f7f3ed;
 }
 
 body {
   background-color: var(--color-obsidian);
   color: var(--color-papyrus);
   font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Visible keyboard focus everywhere — WCAG 2.1 AA, not optional. */
