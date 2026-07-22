@@ -1,4 +1,4 @@
-import { BLOG_POSTS, FEATURED_BLOG_POSTS } from "@/lib/blog";
+import { BLOG_POSTS } from "@/lib/blog";
 import { BlogSearch } from "@/components/blog-search";
 
 export const metadata = { title: "Blog — Devs by Thoth" };

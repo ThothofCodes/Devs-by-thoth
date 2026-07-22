@@ -69,7 +69,7 @@ These aren't edge cases. They're the first three things that go wrong.
 
 ## The USSD user is not an edge case
 
-USSD — the \*143# menu system that runs on every phone including 2007 Nokia handsets — is commonly described as a "fallback channel for low-end users." This framing is wrong and will lead you to deprioritize something that shouldn't be.
+USSD — the *143# menu system that runs on every phone including 2007 Nokia handsets — is commonly described as a "fallback channel for low-end users." This framing is wrong and will lead you to deprioritize something that shouldn't be.
 
 In East Africa, USSD is a primary channel. Not a fallback. Not an accessibility accommodation. The primary channel for a portion of your users that varies by product and demographic but is never zero.
 

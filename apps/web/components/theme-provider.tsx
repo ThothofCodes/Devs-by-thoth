@@ -1,8 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useCallback, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
+
+const THEME_EVENT = "theme-change";
 
 const ThemeContext = createContext<{
   theme: Theme;
@@ -13,7 +15,7 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-function getInitialTheme(): Theme {
+function readTheme(): Theme {
   if (typeof window === "undefined") return "dark";
   const stored = localStorage.getItem("theme");
   if (stored === "light" || stored === "dark") return stored;
@@ -22,36 +24,47 @@ function getInitialTheme(): Theme {
     : "dark";
 }
 
+function subscribeTheme(callback: () => void) {
+  const handler = () => callback();
+  window.addEventListener(THEME_EVENT, handler);
+  return () => window.removeEventListener(THEME_EVENT, handler);
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  /* useSyncExternalStore handles the server/client split correctly:
+     - Server snapshot always returns "dark" (matches the <html> class)
+     - Client snapshot reads localStorage / system preference
+     - No hydration mismatch, no setState-in-effect needed. */
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "dark");
 
-  /* Hydrate from localStorage / system preference once on mount */
+  /* Sync class + localStorage + theme-color meta whenever theme changes.
+     This useEffect updates external systems (DOM), which is the
+     documented correct use of useEffect — it does NOT call setState. */
   useEffect(() => {
-    const initial = getInitialTheme();
-    setTheme(initial);
-    setMounted(true);
-  }, []);
-
-  /* Sync class + localStorage whenever theme changes */
-  useEffect(() => {
-    if (!mounted) return;
     const root = document.documentElement;
     if (theme === "dark") {
       root.classList.add("dark");
+      root.classList.remove("light");
     } else {
       root.classList.remove("dark");
+      root.classList.add("light");
     }
     localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        theme === "dark" ? "#000b20" : "#f7f3ed",
+      );
+    }
+  }, [theme]);
 
   const toggle = useCallback(() => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
+    const next = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, [theme]);
 
-  /* Render children immediately but only apply theme class after mount
-     to avoid hydration mismatch. The <html> gets a `dark` class by
-     default via a small inline script below. */
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>
       {children}

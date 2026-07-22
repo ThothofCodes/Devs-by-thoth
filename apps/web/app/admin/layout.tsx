@@ -24,6 +24,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <Link href="/admin/commodities" className="hover:text-papyrus">
             Shop Products
           </Link>
+          <Link href="/admin/blog" className="hover:text-papyrus">
+            Blog
+          </Link>
           <Link href="/admin/transactions" className="hover:text-papyrus">
             Transactions
           </Link>

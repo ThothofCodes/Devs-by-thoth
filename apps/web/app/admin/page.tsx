@@ -11,8 +11,7 @@ export default function AdminDashboardPage() {
     <div>
       <h1 className="font-display text-2xl font-bold text-papyrus">Dashboard</h1>
       <p className="mt-2 text-sm text-papyrus-dim">
-        Case studies, blog, and the general lead inbox land with Keeper
-        of the Archive — not built yet. Service requests are live.
+        Manage services, blog posts, shop products, and transactions.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -58,6 +57,17 @@ export default function AdminDashboardPage() {
           </h2>
           <p className="mt-2 text-sm text-papyrus-dim">
             Add and manage digital products for <span className="underline">/shop</span>.
+          </p>
+        </Link>
+        <Link
+          href="/admin/blog"
+          className="rounded-lg border border-papyrus-dim/20 p-6 transition-colors hover:border-gold-bright/60"
+        >
+          <h2 className="font-display text-lg font-bold text-papyrus">
+            Blog
+          </h2>
+          <p className="mt-2 text-sm text-papyrus-dim">
+            Write and publish blog posts for <span className="underline">/blog</span>.
           </p>
         </Link>
         <Link

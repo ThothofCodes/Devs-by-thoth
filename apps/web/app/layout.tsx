@@ -40,6 +40,8 @@ export const metadata: Metadata = {
   },
 };
 
+/* Default theme-color for SSR / first paint. The inline script and
+   ThemeProvider update it client-side to match the active theme. */
 export const viewport: Viewport = {
   themeColor: "#000b20",
 };
@@ -63,12 +65,15 @@ export default function RootLayout({
 (function() {
   try {
     var t = localStorage.getItem('theme');
+    var meta = document.querySelector('meta[name=theme-color]');
     if (t === 'light') {
       document.documentElement.classList.remove('dark');
       document.documentElement.classList.add('light');
+      if (meta) meta.setAttribute('content', '#f7f3ed');
     } else {
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
+      if (meta) meta.setAttribute('content', '#000b20');
     }
   } catch(e) {}
 })();`,
