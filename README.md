@@ -12,10 +12,6 @@ packages/
   config-typescript/   shared strict tsconfig bases
   config-eslint/       shared ESLint 9 flat-config base
   ui/                  currently empty — see note below
-.qoder/
-  rules/rules.md       project rules Qoder reads automatically
-  specs/                one file per Quest — the actual source of truth
-                        for what's built, what's decided, and what's left
 ```
 
 `packages/ui` is scaffolded in the blueprint's structure but intentionally

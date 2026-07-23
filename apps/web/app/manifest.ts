@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Devs by Thoth",
     short_name: "Thoth",
     description:
-      "Thoth Of Codes — AI-Powered Full-Stack Innovator. Full-stack systems and AI features, built with an agent I directed.",
+      "Thoth Of Codes — The No. 1 Dev-stop in the 254.",
     start_url: "/",
     display: "standalone",
     background_color: "#000b20",
