@@ -98,14 +98,14 @@ The developers who have built seriously for African constraints produce better s
   /* ─── 2. Process / methodology piece ────────────────────────────────── */
   {
     slug: "building-with-an-ai-agent-i-directed",
-    title: "I built this portfolio with an AI agent I directed, not one that wrote itself",
+    title: "I built this portfolio",
     tagline:
-      "What spec-driven agentic development actually looks like when applied to a real project — what I specified, what the agent produced, and what I caught in review.",
+      "What spec-driven development actually looks like when applied to a project.",
     category: "Process",
     publishedAt: "2025-06-15",
     readingMinutes: 9,
     featured: false,
-    tags: ["Qoder", "Agentic AI", "Process", "Spec-driven", "Qwen3-Coder"],
+    tags: ["Process", "Spec-driven", "Design"],
     body: `
 The tagline on the homepage says "built with an agent I directed, not one that wrote itself." People ask what that distinction actually means. This is the answer.
 

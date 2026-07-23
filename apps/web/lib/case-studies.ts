@@ -67,11 +67,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Platform / SaaS",
     status: "production",
     statusLabel: "v2.0 — production-ready",
-    year: 2025,
+    year: 2026,
     description:
       "A multi-tenant political campaign management platform purpose-built for Kenya's 2027 general election. Each candidate HQ is provisioned as an isolated tenant with its own war room, M-Pesa donation rails, voter USSD engagement layer, and team collaboration tools — all from a single hardened platform with constitutional compliance baked in at the data model level.",
     challenge:
-      "Kenyan campaign technology in 2025 is either a WhatsApp broadcast group or a $50 k international SaaS tool that has never heard of M-Pesa. The gap is a self-serve, multi-tenant platform that integrates with Safaricom Daraja, handles high-throughput SMS via Africa's Talking, and is opinionated enough about security to survive an adversarial political environment.",
+      "Kenyan campaign technology in 2026 is either a WhatsApp broadcast group or a $50 k international SaaS tool that has never heard of M-Pesa. The gap is a self-serve, multi-tenant platform that integrates with Safaricom Daraja, handles high-throughput SMS via Africa's Talking, and is opinionated enough about security to survive an adversarial political environment.",
     solution:
       "Next.js 15 frontend with role-scoped dashboards per tenant. Node.js/Express API layer with strict RBAC where every route is tenant-aware by default. Dual MongoDB architecture: a shared operational database for cross-tenant reporting and isolated per-tenant databases for campaign data. M-Pesa Daraja STK Push for donations, Africa's Talking for USSD voter engagement and bulk SMS. Redis for real-time war-room state via Socket.IO. Constitutional compliance — DPA 2019, NCIC Act, ECFA, CMCA, and the Constitution of Kenya 2010 — built into every data model decision, not retrofitted. Full client service agreement.",
     outcome:
@@ -101,7 +101,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Business Platform",
     status: "production",
     statusLabel: "Phases 9–10 complete",
-    year: 2025,
+    year: 2026,
     description:
       "The operations backbone of Ruai Tech Solutions — a six-department technology business: Web Development, Cybersecurity, Internet Distribution, Hardware Repair, PlayStation Arena, and Government Admin Assistance. Each department has its own scoped dashboard, RBAC access model, and department-specific tooling, while SUPER_ADMIN has unconditional cross-department visibility.",
     challenge:
@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Security / Cryptography",
     status: "delivered",
     statusLabel: "Delivered — 148 tests",
-    year: 2025,
+    year: 2026,
     description:
       "A zero-trust end-to-end encrypted communications platform built as a Node.js monorepo. The cryptographic stack is designed to be secure against both classical and quantum attack: Ed25519 for signing, X25519 for classical Diffie-Hellman, and Kyber-1024 (NIST PQC Level 5) as the post-quantum Key Encapsulation Mechanism — combined in a hybrid that requires breaking both simultaneously to break a session. A proprietary six-stage Channel Integrity Check (CIC) protocol verifies channel properties independently of the encryption layer.",
     challenge:
@@ -173,7 +173,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Marketplace",
     status: "delivered",
     statusLabel: "Delivered — 77 tests",
-    year: 2024,
+    year: 2025,
     description:
       "A two-sided freelance marketplace where buyers post work, freelancers bid, and payment flows through a dual-rail escrow — M-Pesa STK Push for KES transactions, Stripe for USD — with funds held in escrow and released only on buyer confirmation of delivery. Real-time bid notifications and a buyer-freelancer chat layer run over Socket.IO. Milestone management and a structured dispute resolution flow handle the edge cases that break most freelance platforms.",
     challenge:
@@ -202,7 +202,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Developer Tools / AI",
     status: "delivered",
     statusLabel: "v1.3.0 — 86 tests",
-    year: 2025,
+    year: 2026,
     description:
       "A VS Code extension that pairs with Ollama running Qwen2.5-Coder-3B-Instruct Q4_K_M for private, local-only AI code assistance. No data leaves the machine, no cloud account required, no per-query cost. Built and calibrated specifically for CPU-only inference on the HP EliteDesk 705 G5 (AMD Ryzen 5 PRO 3600, 16 GB DDR4, RX 550 GCN 4.0) — ROCm GPU acceleration is not available on GCN 4.0, so AVX2 via the CPU is the inference path.",
     challenge:
@@ -240,7 +240,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Social Impact / Mobile",
     status: "active-dev",
     statusLabel: "Blueprint v1.0 complete — build phase",
-    year: 2025,
+    year: 2026,
     description:
       "A Kenya-focused gender-based violence emergency response platform designed around a hard constraint: it must work when the survivor has no smartphone, no data connection, and no way to speak aloud. The four-tier offline fallback — HTTPS app → SMS → panic code → USSD *384# — ensures a survivor on a 2009 Nokia in a rural area with GPRS can still trigger a response. Survivor data is among the most sensitive data that exists; the platform has zero tolerance for leakage and is compliant with Kenya DPA 2019 at the schema level.",
     challenge:
@@ -275,7 +275,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Creative IP / Franchise",
     status: "active-dev",
     statusLabel: "Book 1 complete — manga production",
-    year: 2024,
+    year: 2026,
     description:
       "The African Security Guild (ASG) is a historically grounded multimedia franchise spanning novel, manga, and anime formats. The world is built around African historical rehabilitation: reclaiming and fictionalising pre-colonial African knowledge systems, military traditions, and philosophical frameworks as the foundation of a speculative narrative. Book One: The Forgetting (approximately 75,000 words) is complete and edited. The manga production bible and format adaptation are in progress. Two Python CLI tools — ASG MangaCLI and ASG AnimeCLI — support the production pipeline.",
     challenge:
@@ -307,7 +307,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "AgTech / AI",
     status: "blueprint",
     statusLabel: "Blueprint complete — seeking pilot partner",
-    year: 2025,
+    year: 2026,
     description:
       "A precision agriculture platform designed for the constraints of smallholder farming in East Africa — intermittent connectivity, affordable sensor hardware, and USSD as the delivery channel for millions of farmers who have never owned a smartphone. ESP32 microcontrollers with Atlas Scientific soil sensors (pH, NPK, moisture, temperature) feed readings over LoRaWAN to a Node.js ingestion service, which passes data to a Python ML layer that produces planting recommendations, irrigation schedules, and early pest/disease alerts. Africa's Talking delivers recommendations over USSD and SMS for feature-phone users; a React Native app serves farmers with smartphones.",
     challenge:
