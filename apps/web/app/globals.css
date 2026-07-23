@@ -67,18 +67,18 @@ html:not(.light) {
 /* ── Light theme ── */
 html.light {
   color-scheme: light;
-  --color-obsidian: #f7f3ed;
-  --color-obsidian-raised: #ede6d9;
-  --color-papyrus: #1a1510;
-  --color-papyrus-dim: #5c5244;
-  --color-gold: #c7921e;
-  --color-gold-bright: #d4a32a;
-  --color-teal-bright: #0d9b84;
-  --color-teal: #1a7a6e;
-  --color-teal-deep: #2fa7b5;
+  --color-obsidian: #E8F4FD;
+  --color-obsidian-raised: #D6ECF9;
+  --color-papyrus: #000000;
+  --color-papyrus-dim: #333333;
+  --color-gold: #b8860b;
+  --color-gold-bright: #daa520;
+  --color-teal-bright: #008080;
+  --color-teal: #006666;
+  --color-teal-deep: #004d4d;
   --color-carnelian: #b53b28;
   --color-destructive: #b53b28;
-  --color-destructive-foreground: #f7f3ed;
+  --color-destructive-foreground: #E8F4FD;
 }
 
 body {

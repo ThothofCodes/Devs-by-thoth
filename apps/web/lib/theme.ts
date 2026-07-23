@@ -15,9 +15,9 @@ export const THEME_COLORS = {
     foreground: "#e8dcc4",
   },
   light: {
-    /** Primary background — warm parchment */
-    background: "#f7f3ed",
-    /** Dark text — deep ink brown */
-    foreground: "#1a1510",
+    /** Primary background — pale sky blue */
+    background: "#E8F4FD",
+    /** Text — black for maximum visibility */
+    foreground: "#000000",
   },
 } as const;

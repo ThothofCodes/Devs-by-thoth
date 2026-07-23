@@ -66,13 +66,24 @@ export default function RootLayout({
   try {
     var t = localStorage.getItem('theme');
     var meta = document.querySelector('meta[name=theme-color]');
+    var root = document.documentElement;
     if (t === 'light') {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-      if (meta) meta.setAttribute('content', '#f7f3ed');
+      root.classList.remove('dark');
+      root.classList.add('light');
+      var c = localStorage.getItem('custom-light-colors');
+      if (c) {
+        var colors = JSON.parse(c);
+        root.style.setProperty('--color-obsidian', colors.background);
+        root.style.setProperty('--color-obsidian-raised', colors.raised);
+        root.style.setProperty('--color-papyrus', colors.foreground);
+        root.style.setProperty('--color-papyrus-dim', colors.dimText);
+        if (meta) meta.setAttribute('content', colors.background);
+      } else {
+        if (meta) meta.setAttribute('content', '#E8F4FD');
+      }
     } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
+      root.classList.add('dark');
+      root.classList.remove('light');
       if (meta) meta.setAttribute('content', '#000b20');
     }
   } catch(e) {}

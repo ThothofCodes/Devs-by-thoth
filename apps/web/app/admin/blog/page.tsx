@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Plus, Pencil, Trash2, CheckCircle2, AlertCircle, X, Save, Eye, EyeOff } from "lucide-react";
+import { Loader2, Plus, Pencil, Trash2, CheckCircle2, AlertCircle, X, Save } from "lucide-react";
 
 interface AdminBlogPost {
   id: string;
@@ -209,9 +210,9 @@ export default function AdminBlogPage() {
           <h1 className="font-display text-2xl font-bold text-papyrus">Blog</h1>
           <p className="mt-2 text-sm text-papyrus-dim">
             Manage blog posts.{" "}
-            <a href="/blog" className="underline underline-offset-2 hover:text-papyrus">
+            <Link href="/blog" className="underline underline-offset-2 hover:text-papyrus">
               View /blog
-            </a>
+            </Link>
           </p>
         </div>
         <Button

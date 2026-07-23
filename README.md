@@ -2,9 +2,6 @@
 
 Thoth Of Codes' portfolio and services site — case studies and a "hire
 me" pitch for dev work, plus a separate paperwork/design services desk.
-Built per `Devs by Thoth — Qoder Build Blueprint`, hand-built outside
-Qoder for the first pass (see **What hasn't been verified**, below,
-before trusting any of this as working code).
 
 ## Structure
 
