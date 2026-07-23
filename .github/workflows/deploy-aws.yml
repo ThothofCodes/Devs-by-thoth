@@ -1,0 +1,62 @@
+name: Deploy to AWS (OpenNext)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Prevent concurrent deployments to the same environment
+concurrency:
+  group: deploy-aws-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to AWS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx turbo run typecheck --filter=web
+
+      - name: Build with Turborepo
+        run: npx turbo run build --filter=web
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+
+      - name: Build OpenNext
+        run: npm run opennext:build
+        working-directory: apps/web
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOYMENT_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Deploy to AWS
+        # OpenNext build outputs to .open-next/. Use your deployment tool
+        # (SST, CDK, Serverless Framework, etc.) to deploy the output.
+        # Example with SST: npx sst deploy --stage production
+        run: echo "Deploy .open-next/ output using your preferred AWS deployment tool"
+        working-directory: apps/web
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}

@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test lib/__tests__/*.test.ts",
-    "seed:admin": "tsx scripts/seed-admin.ts"
+    "seed:admin": "tsx scripts/seed-admin.ts",
+    "opennext:build": "node scripts/opennext-build.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -38,6 +39,7 @@
   "devDependencies": {
     "@devs-by-thoth/config-eslint": "*",
     "@devs-by-thoth/config-typescript": "*",
+    "@opennextjs/aws": "^4.1.0",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.5",
