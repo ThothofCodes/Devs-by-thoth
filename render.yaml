@@ -1,0 +1,51 @@
+# Render Blueprint — devs-by-thoth
+# https://render.com/docs/blueprint-spec
+#
+# Deploy with:
+#   1. Push this file to your repo
+#   2. Go to https://dashboard.render.com/blueprints/new
+#   3. Connect your GitHub repo — Render auto-detects this file
+#
+# Required Render environment variables (set in Dashboard → Environment):
+#   MONGODB_URI        – MongoDB connection string
+#   AUTH_SECRET        – NextAuth secret
+#   NEXTAUTH_URL       – Public URL (e.g. https://your-app.onrender.com)
+
+services:
+  - type: web
+    name: devs-by-thoth
+    runtime: node
+    plan: starter          # free tier works for dev; starter for prod
+    region: oregon          # or frankfurt / singapore / etc.
+
+    # ── Build ──────────────────────────────────────────────────────
+    buildCommand: >-
+      npm ci &&
+      npx turbo run build --filter=web
+    # The standalone output is already built into apps/web/.next/standalone.
+    # Next.js 16 standalone ships a self-contained Node server.
+    startCommand: node apps/web/.next/standalone/server.js
+
+    # ── Environment ────────────────────────────────────────────────
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false           # set manually in dashboard
+      - key: AUTH_SECRET
+        generateValue: true   # auto-generate on first deploy
+      - key: NEXTAUTH_URL
+        # Set to your service URL after first deploy, e.g.:
+        # https://devs-by-thoth.onrender.com
+        sync: false
+
+    # ── Health check ───────────────────────────────────────────────
+    healthCheckPath: /
+
+    # ── Auto-deploy ────────────────────────────────────────────────
+    autoDeploy: true
+    branch: main
