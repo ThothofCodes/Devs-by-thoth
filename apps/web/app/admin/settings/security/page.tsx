@@ -35,7 +35,7 @@ export default function SecuritySettingsPage() {
 
   useEffect(() => {
 /* eslint-disable-next-line react-hooks/exhaustive-deps */
-    await fetchSessions();
+    fetchSessions();
   }, []);
 
   const revokeSession = async (sessionId: string) => {
@@ -50,7 +50,7 @@ export default function SecuritySettingsPage() {
         const data = await res.json();
         throw new Error(data.error || "Failed to revoke session");
       }
-      await fetchSessions();
+      fetchSessions();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to revoke session");
     } finally {
@@ -75,7 +75,7 @@ export default function SecuritySettingsPage() {
         const data = await res.json();
         throw new Error(data.error || "Failed to revoke sessions");
       }
-      await fetchSessions();
+      fetchSessions();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to revoke sessions");
     } finally {
