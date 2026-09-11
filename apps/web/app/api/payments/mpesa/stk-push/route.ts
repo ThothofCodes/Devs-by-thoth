@@ -120,7 +120,7 @@ export async function POST(request: Request) {
       paymentId: payment._id.toString(),
     });
   } catch (error: unknown) {
-    console.error("Error initiating M-Pesa STK Push:", error);
+    console.warn("Error initiating M-Pesa STK Push:", error);
     return NextResponse.json(
       {
         success: false,

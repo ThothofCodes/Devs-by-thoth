@@ -34,7 +34,7 @@ export async function GET() {
       maxSessions: MAX_ADMIN_SESSIONS,
     });
   } catch (error) {
-    console.error("Error fetching sessions:", error);
+    console.warn("Error fetching sessions:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
@@ -91,7 +91,7 @@ export async function DELETE(request: Request) {
     
     return NextResponse.json({ message: "Session revoked" });
   } catch (error) {
-    console.error("Error revoking session:", error);
+    console.warn("Error revoking session:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

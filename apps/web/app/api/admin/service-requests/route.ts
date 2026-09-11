@@ -38,7 +38,7 @@ export async function GET() {
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Error fetching service requests:", error);
+    console.warn("Error fetching service requests:", error);
     return NextResponse.json(
       { error: "Could not load requests." },
       { status: 500 },
@@ -116,7 +116,7 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Error updating service request:", error);
+    console.warn("Error updating service request:", error);
     return NextResponse.json(
       { error: "Could not update request." },
       { status: 500 },

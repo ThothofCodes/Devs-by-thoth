@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       paymentId: payment._id.toString(),
     });
   } catch (error: unknown) {
-    console.error("Error initializing Paystack transaction:", error);
+    console.warn("Error initializing Paystack transaction:", error);
     return NextResponse.json(
       {
         success: false,

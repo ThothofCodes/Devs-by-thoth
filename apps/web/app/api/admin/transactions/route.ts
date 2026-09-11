@@ -56,7 +56,7 @@ export async function GET() {
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Error fetching transactions:", error);
+    console.warn("Error fetching transactions:", error);
     return NextResponse.json(
       { error: "Could not load transactions." },
       { status: 500 },

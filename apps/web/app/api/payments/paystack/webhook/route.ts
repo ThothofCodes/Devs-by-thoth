@@ -19,14 +19,14 @@ export async function POST(request: Request) {
     const signature = request.headers.get("x-paystack-signature");
 
     if (!signature) {
-      console.error("Paystack webhook: missing x-paystack-signature header");
+      console.warn("Paystack webhook: missing x-paystack-signature header");
       return NextResponse.json({ message: "Missing signature" }, { status: 401 });
     }
 
     // Verify signature
     const isValid = verifyWebhookSignature(rawBody, signature);
     if (!isValid) {
-      console.error("Paystack webhook: invalid signature");
+      console.warn("Paystack webhook: invalid signature");
       return NextResponse.json({ message: "Invalid signature" }, { status: 401 });
     }
 
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     // Find payment by reference
     const payment = await Payment.findOne({ apiRef: reference });
     if (!payment) {
-      console.error("Paystack webhook: payment not found for reference", reference);
+      console.warn("Paystack webhook: payment not found for reference", reference);
       return NextResponse.json({ message: "Payment not found" }, { status: 404 });
     }
 
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     // Verify with Paystack API (don't trust the webhook payload alone)
     const verification = await verifyTransaction(reference);
     if (!verification.data || verification.data.status !== "success") {
-      console.error("Paystack webhook: verification failed for", reference);
+      console.warn("Paystack webhook: verification failed for", reference);
       return NextResponse.json({ message: "Verification failed" }, { status: 400 });
     }
 
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Error processing Paystack webhook:", error);
+    console.warn("Error processing Paystack webhook:", error);
     return NextResponse.json(
       { message: "Failed to process webhook" },
       { status: 500 },

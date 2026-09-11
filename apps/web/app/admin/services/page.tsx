@@ -51,7 +51,7 @@ export default function AdminServicesPage() {
         setServices(data);
       }
     } catch {
-      console.error("Failed to fetch services");
+      console.warn("Failed to fetch services");
     } finally {
       setLoading(false);
     }

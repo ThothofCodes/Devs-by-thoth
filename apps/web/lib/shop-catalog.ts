@@ -77,7 +77,7 @@ export async function getMergedShopCatalog(): Promise<CategoryData[]> {
   } catch (error) {
     // If MongoDB is unavailable, fall back to hardcoded catalog only.
     // This ensures the shop page still renders without a DB connection.
-    console.error("Failed to fetch commodities from DB, using hardcoded catalog:", error);
+    console.warn("Failed to fetch commodities from DB, using hardcoded catalog:", error);
   }
 
   // Remove empty categories (all products were duplicates)

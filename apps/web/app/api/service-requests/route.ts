@@ -66,7 +66,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    console.error("Error creating service request:", error);
+    console.warn("Error creating service request:", error);
     return NextResponse.json(
       { message: "Internal server error" },
       { status: 500 },

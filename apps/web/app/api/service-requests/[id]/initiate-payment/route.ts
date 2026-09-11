@@ -117,7 +117,7 @@ export async function POST(
       checkoutRequestId: response.checkout_request_id,
     });
   } catch (error: unknown) {
-    console.error("Error initiating STK Push:", error);
+    console.warn("Error initiating STK Push:", error);
 
     // Clean up the pending payment record on failure
     if (paymentId) {

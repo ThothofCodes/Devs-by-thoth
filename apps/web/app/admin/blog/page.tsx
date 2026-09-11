@@ -61,7 +61,7 @@ export default function AdminBlogPage() {
         setPosts(data);
       }
     } catch {
-      console.error("Failed to fetch blog posts");
+      console.warn("Failed to fetch blog posts");
     } finally {
       setLoading(false);
     }

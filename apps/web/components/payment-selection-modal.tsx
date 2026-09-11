@@ -95,7 +95,7 @@ export default function PaymentSelectionModal({
       }
     } catch (err) {
       setError("An error occurred. Please try again.");
-      console.error("Payment error:", err);
+      console.warn("Payment error:", err);
     } finally {
       setLoading(false);
     }

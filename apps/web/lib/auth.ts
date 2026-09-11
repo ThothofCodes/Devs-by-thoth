@@ -155,7 +155,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             sessionId,
           } satisfies User;
         } catch (error) {
-          console.error("Authorization error:", error);
+          console.warn("Authorization error:", error);
           return null;
         }
       },
@@ -172,7 +172,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           await connectToDatabase();
           await AdminSession.deleteOne({ sessionId: token.sessionId });
         } catch (err) {
-          console.error("Failed to cleanup session on signout:", err);
+          console.warn("Failed to cleanup session on signout:", err);
         }
       }
     },

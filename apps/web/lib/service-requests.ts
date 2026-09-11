@@ -47,7 +47,7 @@ export async function createServiceRequest(data: ServiceRequestData): Promise<Se
       message: 'Service request created successfully',
     };
   } catch (error) {
-    console.error('Service request creation error:', error);
+    console.warn('Service request creation error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Unknown error occurred',

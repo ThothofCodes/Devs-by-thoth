@@ -18,7 +18,7 @@ async function main() {
   const password = process.env.ADMIN_INITIAL_PASSWORD;
 
   if (!uri || !email || !password) {
-    console.error(
+    console.warn(
       "Set MONGODB_URI, ADMIN_EMAIL, and ADMIN_INITIAL_PASSWORD before running this script.",
     );
     process.exit(1);
@@ -51,6 +51,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.warn(err);
   process.exit(1);
 });

@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
         setError("Sign in failed. Please try again.");
       }
     } catch (err) {
-      console.error("Sign in error:", err);
+      console.warn("Sign in error:", err);
       setError("An unexpected error occurred. Please try again.");
     } finally {
       setBusy(false);

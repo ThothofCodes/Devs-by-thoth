@@ -72,11 +72,11 @@ export async function POST(request: Request) {
 
       return NextResponse.json({ ok: true });
     } catch (error) {
-      console.error('Error in admin precheck:', error);
+      console.warn('Error in admin precheck:', error);
       return NextResponse.json({ ok: false }, { status: 500 });
     }
   } catch (error) {
-    console.error('Unexpected error in admin precheck:', error);
+    console.warn('Unexpected error in admin precheck:', error);
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 }

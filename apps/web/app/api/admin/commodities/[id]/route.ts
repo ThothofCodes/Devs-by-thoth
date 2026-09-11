@@ -58,7 +58,7 @@ export async function PATCH(
       message: "Product updated successfully.",
     });
   } catch (error) {
-    console.error("Error updating commodity:", error);
+    console.warn("Error updating commodity:", error);
     return NextResponse.json({ error: "Could not update product." }, { status: 500 });
   }
 }
@@ -91,7 +91,7 @@ export async function DELETE(
 
     return NextResponse.json({ message: "Product deleted successfully." });
   } catch (error) {
-    console.error("Error deleting commodity:", error);
+    console.warn("Error deleting commodity:", error);
     return NextResponse.json({ error: "Could not delete product." }, { status: 500 });
   }
 }

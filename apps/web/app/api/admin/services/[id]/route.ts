@@ -58,7 +58,7 @@ export async function PATCH(
       message: "Service updated successfully.",
     });
   } catch (error) {
-    console.error("Error updating service:", error);
+    console.warn("Error updating service:", error);
     return NextResponse.json({ error: "Could not update service." }, { status: 500 });
   }
 }
@@ -91,7 +91,7 @@ export async function DELETE(
 
     return NextResponse.json({ message: "Service deleted successfully." });
   } catch (error) {
-    console.error("Error deleting service:", error);
+    console.warn("Error deleting service:", error);
     return NextResponse.json({ error: "Could not delete service." }, { status: 500 });
   }
 }

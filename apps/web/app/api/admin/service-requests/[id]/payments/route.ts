@@ -40,7 +40,7 @@ export async function GET(
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Error fetching payments:", error);
+    console.warn("Error fetching payments:", error);
     return NextResponse.json(
       { error: "Could not load payments." },
       { status: 500 },

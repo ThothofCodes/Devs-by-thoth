@@ -32,7 +32,7 @@ export async function GET() {
       })),
     );
   } catch (error) {
-    console.error("Error fetching commodities:", error);
+    console.warn("Error fetching commodities:", error);
     return NextResponse.json({ error: "Could not load commodities." }, { status: 500 });
   }
 }
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       message: "Commodity created successfully.",
     }, { status: 201 });
   } catch (error) {
-    console.error("Error creating commodity:", error);
+    console.warn("Error creating commodity:", error);
     return NextResponse.json({ error: "Could not create commodity." }, { status: 500 });
   }
 }

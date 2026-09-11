@@ -101,7 +101,7 @@ export default function ServiceRequestForm({ initialServiceType }: ServiceReques
     } catch (error) {
       setSubmitState("error");
       setSubmitMessage("An error occurred while submitting your request. Please try again.");
-      console.error("Submission error:", error);
+      console.warn("Submission error:", error);
     }
   }
 

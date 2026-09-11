@@ -53,7 +53,7 @@ export default function AdminCommoditiesPage() {
         setCommodities(data);
       }
     } catch {
-      console.error("Failed to fetch commodities");
+      console.warn("Failed to fetch commodities");
     } finally {
       setLoading(false);
     }
