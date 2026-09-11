@@ -29,13 +29,13 @@ jobs:
         run: npm ci
 
       - name: Typecheck
-        run: npx turbo run typecheck --filter=web
+        run: npx turbo run typecheck
 
       - name: Lint
-        run: npx turbo run lint --filter=web
+        run: npx turbo run lint
 
       - name: Test
-        run: npx turbo run test --filter=web
+        run: npx turbo run test
 
       - name: Build
         run: npx turbo run build --filter=web
@@ -91,7 +91,7 @@ jobs:
             const body = `🚀 **Preview deployed!**\n\n${{ steps.deploy-preview.outputs.url }}`;
             await github.rest.issues.createComment({
               owner: context.repo.owner,
-              repo: context.repo.repo,
+              repo: context.repo.name,
               issue_number: context.issue.number,
               body: body
             });

@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Thoth Of Codes — The No. 1 Dev-stop in the 254",
   description:
-    "Devs by Thoth: full-stack systems and AI intergrations.",
+    "Devs by Thoth: full-stack systems and AI integrations.",
   // icon.png / apple-icon.png are picked up automatically from their file
   // conventions below in app/ — see the "favicon, icon, and apple-icon"
   // Next.js docs. Don't also declare them here; the two approaches

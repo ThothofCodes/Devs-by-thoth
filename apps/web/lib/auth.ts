@@ -161,30 +161,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.role = user.role;
-        token.email = user.email;
-        // Store session ID for device tracking
-        if ((user as Record<string, unknown>).sessionId) {
-          token.sessionId = (user as Record<string, unknown>).sessionId as string;
-        }
-      }
-      return token;
-    },
-    
-    async session({ session, token }) {
-      // Update session with user role
-      if (session.user) {
-        session.user.role = token.role as string;
-        session.user.email = token.email as string;
-        // Expose session ID for device management
-        (session as unknown as Record<string, unknown>).sessionId = token.sessionId as string;
-      }
-      return session;
-    }
-  },
+  // Callbacks (jwt, session) are inherited from authConfig via the
+  // spread above — no need to duplicate them here.
   events: {
     async signOut(event) {
       // Clean up the session record from the database on signout

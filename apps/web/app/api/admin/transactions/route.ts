@@ -1,16 +1,8 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireOwnerSession } from "@/lib/admin-auth";
 import { connectToDatabase } from "@/lib/db";
 import { Payment } from "@/lib/models/payment";
 import { ServiceRequest } from "@/lib/models/service-request";
-
-async function requireOwnerSession() {
-  const session = await auth();
-  if (!session?.user || session.user.role !== "owner") {
-    return null;
-  }
-  return session;
-}
 
 /**
  * Owner-only endpoint to list all M-Pesa transactions across every

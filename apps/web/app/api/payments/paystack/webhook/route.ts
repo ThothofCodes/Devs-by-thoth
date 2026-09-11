@@ -59,6 +59,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Payment not found" }, { status: 404 });
     }
 
+    // Idempotency guard: Paystack may resend webhooks. If the payment is
+    // already completed, acknowledge without reprocessing.
+    if (payment.status === "completed") {
+      console.log(
+        `Paystack webhook: idempotent — payment ${reference} already completed, acknowledging`,
+      );
+      return NextResponse.json({ success: true });
+    }
+
     // Verify with Paystack API (don't trust the webhook payload alone)
     const verification = await verifyTransaction(reference);
     if (!verification.data || verification.data.status !== "success") {
@@ -83,7 +92,7 @@ export async function POST(request: Request) {
       paymentStatus: "paid",
     });
 
-    console.error(`Paystack webhook: payment ${reference} → completed`);
+    console.log(`Paystack webhook: payment ${reference} → completed`);
 
     return NextResponse.json({ success: true });
   } catch (error) {

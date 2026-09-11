@@ -1,16 +1,8 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { requireOwnerSession } from "@/lib/admin-auth";
 import { connectToDatabase } from "@/lib/db";
 import { Payment } from "@/lib/models/payment";
 import { Types } from "mongoose";
-
-async function requireOwnerSession() {
-  const session = await auth();
-  if (!session?.user || session.user.role !== "owner") {
-    return null;
-  }
-  return session;
-}
 
 /**
  * Owner-only endpoint to list all payments for a given service request.

@@ -44,6 +44,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Payment not found" }, { status: 404 });
     }
 
+    // Idempotency guard: Safaricom may send the same callback more than
+    // once. If the payment is already in a terminal state (completed or
+    // failed), acknowledge the callback without reprocessing — returning
+    // 200 so Safaricom doesn't retry.
+    if (payment.status === "completed" || payment.status === "failed") {
+      console.log(
+        `M-Pesa callback: idempotent — payment ${payment.apiRef} already ${payment.status}, acknowledging`,
+      );
+      return NextResponse.json({ success: true });
+    }
+
     // Per spec: don't trust the callback's amount/status fields for
     // money-critical decisions. Instead, use the result code to determine
     // the outcome, and reconcile via Transaction Status Query if needed.
@@ -78,7 +89,7 @@ export async function POST(request: Request) {
       });
     }
 
-    console.error(
+    console.log(
       `M-Pesa callback: payment ${payment.apiRef} → ${status} (resultCode: ${resultCode})`,
     );
 

@@ -102,7 +102,7 @@ export default function HirePage() {
                 be included in the confirmation.
               </p>
               <Button asChild className="mt-6">
-                <a href="mailto:codeofthoth@outlook.comsubject=Consultation%20Booking">
+                <a href="mailto:codeofthoth@outlook.com?subject=Consultation%20Booking">
                   Book via Email
                 </a>
               </Button>
