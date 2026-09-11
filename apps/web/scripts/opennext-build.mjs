@@ -4,13 +4,13 @@
  * This script invokes the OpenNext build process programmatically,
  * since @opennextjs/aws v4 doesn't ship CLI binaries.
  */
-import { build } from "@opennextjs/aws";
+import { build } from "@opennextjs/aws/build";
 
 try {
-  console.log("🔨 Starting OpenNext build...");
+
   await build();
-  console.log("✅ OpenNext build completed successfully!");
+
 } catch (err) {
-  console.error("❌ OpenNext build failed:", err);
+
   process.exit(1);
 }

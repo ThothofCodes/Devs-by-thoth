@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     const callback = body?.Body?.stkCallback;
 
     if (!callback) {
-      console.error("M-Pesa callback: no stkCallback in body", body);
+      console.warn("M-Pesa callback: no stkCallback in body", body);
       return NextResponse.json({ message: "Invalid callback format" }, { status: 400 });
     }
 
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const resultCode = callback.ResultCode as number;
 
     if (!checkoutRequestId) {
-      console.error("M-Pesa callback: missing CheckoutRequestID", callback);
+      console.warn("M-Pesa callback: missing CheckoutRequestID", callback);
       return NextResponse.json({ message: "Missing CheckoutRequestID" }, { status: 400 });
     }
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     // Find the payment by checkout request ID
     const payment = await Payment.findOne({ checkoutRequestId });
     if (!payment) {
-      console.error("M-Pesa callback: payment not found for", checkoutRequestId);
+      console.warn("M-Pesa callback: payment not found for", checkoutRequestId);
       return NextResponse.json({ message: "Payment not found" }, { status: 404 });
     }
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     // failed), acknowledge the callback without reprocessing — returning
     // 200 so Safaricom doesn't retry.
     if (payment.status === "completed" || payment.status === "failed") {
-      console.log(
+      console.warn(
         `M-Pesa callback: idempotent — payment ${payment.apiRef} already ${payment.status}, acknowledging`,
       );
       return NextResponse.json({ success: true });
@@ -89,13 +89,13 @@ export async function POST(request: Request) {
       });
     }
 
-    console.log(
+    console.warn(
       `M-Pesa callback: payment ${payment.apiRef} → ${status} (resultCode: ${resultCode})`,
     );
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Error processing M-Pesa callback:", error);
+    console.warn("Error processing M-Pesa callback:", error);
     return NextResponse.json(
       { message: "Failed to process callback" },
       { status: 500 },

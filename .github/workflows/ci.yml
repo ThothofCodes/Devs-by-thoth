@@ -1,5 +1,4 @@
 name: CI
-
 on:
   push:
     branches: [main]
@@ -28,6 +27,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify required secrets
+        run: |
+          missing=0
+          for s in MONGODB_URI AUTH_SECRET NEXTAUTH_URL; do
+            if [[ -z "${{ secrets.$s }}" ]]; then
+              echo "❌ Missing required secret: $s"
+              missing=1
+            fi
+          done
+          if [[ $missing -eq 1 ]]; then
+            exit 1
+          fi
+
       - name: Typecheck
         run: npx turbo run typecheck
 
@@ -38,98 +50,102 @@ jobs:
         run: npx turbo run test
 
       - name: Build
-        run: npx turbo run build --filter=web
+        run: npx turbo run build
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
           NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
 
-  deploy-preview:
-    name: Deploy Preview
-    needs: build-test
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pull-requests: write
+      - name: Deploy Preview
+        name: Deploy Preview
+        needs: build-test
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+          pull-requests: write
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
 
-      - name: Install Vercel CLI
-        run: npm install --global vercel
+          - name: Install Vercel CLI
+            run: npm install --global vercel
 
-      - name: Pull Vercel Environment
-        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          - name: Pull Vercel Environment
+            run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Build Project
-        run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
-          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
-          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+          - name: Build Project
+            run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+              MONGODB_URI: ${{ secrets.MONGODB_URI }}
+              AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+              NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
 
-      - name: Deploy to Preview
-        id: deploy-preview
-        run: |
-          url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }} 2>/dev/null | grep '^https://')
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          - name: Deploy to Preview
+            id: deploy-preview
+            run: |
+              url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }} --json | jq -r '.url // empty')
+              if [[ -z "$url" ]]; then
+                echo "❌ Could not obtain preview URL"
+                exit 1
+              fi
+              echo "url=$url" >> "$GITHUB_OUTPUT"
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Comment PR with Preview URL
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const body = `🚀 **Preview deployed!**\n\n${{ steps.deploy-preview.outputs.url }}`;
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.name,
-              issue_number: context.issue.number,
-              body: body
-            });
+          - name: Comment PR with Preview URL
+            uses: actions/github-script@v7
+            with:
+              script: |
+                const body = `🚀 **Preview deployed!**\n\n${{ steps.deploy-preview.outputs.url }}`;
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.name,
+                  issue_number: context.issue.number,
+                  body: body
+                });
 
-  deploy-production:
-    name: Deploy Production
-    needs: build-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
+      - name: Deploy Production
+        name: Deploy Production
+        needs: build-test
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        concurrency:
+          group: deploy-production
+          cancel-in-progress: false
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
 
-      - name: Install Vercel CLI
-        run: npm install --global vercel
+          - name: Install Vercel CLI
+            run: npm install --global vercel
 
-      - name: Pull Vercel Environment
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          - name: Pull Vercel Environment
+            run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Build Project
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
-          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
-          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+          - name: Build Project
+            run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+              MONGODB_URI: ${{ secrets.MONGODB_URI }}
+              AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+              NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
 
-      - name: Deploy to Production
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          - name: Deploy to Production
+            run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+            env:
+              VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+              VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

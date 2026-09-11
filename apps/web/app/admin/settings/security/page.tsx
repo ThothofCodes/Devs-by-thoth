@@ -34,7 +34,8 @@ export default function SecuritySettingsPage() {
   };
 
   useEffect(() => {
-    fetchSessions();
+/* eslint-disable-next-line react-hooks/exhaustive-deps */
+    await fetchSessions();
   }, []);
 
   const revokeSession = async (sessionId: string) => {
