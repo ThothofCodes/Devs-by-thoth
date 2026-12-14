@@ -29,17 +29,19 @@ jobs:
         run: npm ci
 
       - name: Verify required secrets
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
         run: |
           missing=0
           for s in MONGODB_URI AUTH_SECRET NEXTAUTH_URL; do
-            if [[ -z "${{ secrets.$s }}" ]]; then
+            if [ -z "${!s}" ]; then
               echo "❌ Missing required secret: $s"
               missing=1
             fi
           done
-          if [[ $missing -eq 1 ]]; then
-            exit 1
-          fi
+          exit $missing
 
       - name: Typecheck
         run: npx turbo run typecheck
