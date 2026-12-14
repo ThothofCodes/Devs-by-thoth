@@ -34,8 +34,27 @@ export default function SecuritySettingsPage() {
   };
 
   useEffect(() => {
-/* eslint-disable-next-line react-hooks/exhaustive-deps */
-    fetchSessions();
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/sessions");
+        if (!res.ok) throw new Error("Failed to fetch sessions");
+        const data = await res.json();
+        if (cancelled) return;
+        setSessions(data.sessions);
+        setMaxSessions(data.maxSessions);
+      } catch (err) {
+        if (cancelled) return;
+        setError(
+          err instanceof Error ? err.message : "Failed to load sessions",
+        );
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const revokeSession = async (sessionId: string) => {
@@ -60,7 +79,7 @@ export default function SecuritySettingsPage() {
 
   const revokeAllOthers = async () => {
     const confirmed = window.confirm(
-      "This will sign out all other devices. Are you sure?"
+      "This will sign out all other devices. Are you sure?",
     );
     if (!confirmed) return;
 
@@ -77,7 +96,9 @@ export default function SecuritySettingsPage() {
       }
       fetchSessions();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to revoke sessions");
+      setError(
+        err instanceof Error ? err.message : "Failed to revoke sessions",
+      );
     } finally {
       setRevoking(null);
     }

@@ -8,16 +8,16 @@
  */
 
 export const THEME_COLORS = {
-  dark: {
-    /** Primary background — sampled from logo corner pixels */
-    background: "#000b20",
-    /** Light text — warm parchment */
-    foreground: "#e8dcc4",
+   dark: {
+    /** Primary background */
+    background: "#141824",
+    /** Light text, warm cream */
+    foreground: "#e8e4d8",
   },
   light: {
-    /** Primary background — pale sky blue */
-    background: "#E8F4FD",
-    /** Text — black for maximum visibility */
-    foreground: "#000000",
+    /** Primary background, pale steel blue */
+    background: "#e8ecf4",
+    /** Text, ink */
+    foreground: "#1a2030",
   },
 } as const;

@@ -5,11 +5,11 @@ import { SessionProvider } from "next-auth/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export function AdminProviders({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient());
+ const [queryClient] = useState(() => new QueryClient());
 
-  return (
-    <SessionProvider>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    </SessionProvider>
-  );
+ return (
+ <SessionProvider>
+ <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+ </SessionProvider>
+ );
 }

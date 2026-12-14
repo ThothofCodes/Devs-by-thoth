@@ -2,83 +2,68 @@
 @import "tw-animate-css";
 
 /*
-  Devs by Thoth — "Cyber-Mythology" design tokens.
+  Devs by Thoth, design tokens.
 
-  Palette is sampled directly from the provided brand mark (the ibis/raven
-  glyph — see apps/web/public/logo-full.png) rather than invented: navy
-  background and gold eye were picked with a pixel sampler at the exact
-  values below, so the site reads as one piece with the logo instead of
-  a differently-colored shell it happens to sit in. Orbitron (display)
-  and Inter (body) per the brand brief; a monospace utility face carries
-  nav items, eyebrows, and labels to keep a third, code-flavored register
-  distinct from both.
+  New palette: matte metallic blue + gold. Dark mode is deep steel blue
+  with warm cream text. Light mode is pale steel blue with ink text.
+  Gold carries calls to action and emphasis. Space Grotesk (display) +
+  Inter (body) + JetBrains Mono (mono utility).
 */
 @theme inline {
-  --font-display: var(--font-orbitron), ui-sans-serif, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-body: var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-base), ui-monospace, monospace;
 
-  /* Sampled from logo background, corner pixels: #000b20 */
-  --color-obsidian: #000b20;
-  --color-obsidian-raised: #0b1a33;
-  --color-papyrus: #e8dcc4;
-  --color-papyrus-dim: #a89c84;
+  --color-obsidian: #141824;
+  --color-obsidian-raised: #1e2433;
+  --color-papyrus: #e8e4d8;
+  --color-papyrus-dim: #8a93a8;
 
-  /* Sampled from the glyph's eye: ~#ffc850. Deepened slightly for
-     resting fills so bright text/icons still have somewhere to go on
-     hover — see gold-bright below, which is the untouched sampled value. */
-  --color-gold: #e0a942;
-  --color-gold-bright: #ffc850;
+  --color-gold: #d4a017;
+  --color-gold-bright: #e6b82a;
 
-  /* Sampled from the bird's linework: bright highlight ~#1beed3,
-     the more muted mid-tone used in the wordmark ~#2fa7b5, and a
-     deep shadow tone from the darker feather strokes ~#155163. */
-  --color-teal-bright: #1beed3;
-  --color-teal: #2fa7b5;
-  --color-teal-deep: #155163;
+  --color-teal-bright: #7fa8d6;
+  --color-teal: #5b7fa6;
+  --color-teal-deep: #2a3f5f;
 
-  /* Not in the source logo — kept from the scribal-materials concept
-     (red ochre / carnelian ink) as the one semantic "danger" color. */
-  --color-carnelian: #c04a34;
-  --color-destructive: #c04a34;
-  --color-destructive-foreground: #e8dcc4;
+  --color-carnelian: #c0392b;
+  --color-destructive: #c0392b;
+  --color-destructive-foreground: #e8e4d8;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Dark theme (default) ── */
 html.dark,
 html:not(.light) {
   color-scheme: dark;
-  --color-obsidian: #000b20;
-  --color-obsidian-raised: #0b1a33;
-  --color-papyrus: #e8dcc4;
-  --color-papyrus-dim: #a89c84;
-  --color-gold: #e0a942;
-  --color-gold-bright: #ffc850;
-  --color-teal-bright: #1beed3;
-  --color-teal: #2fa7b5;
-  --color-teal-deep: #155163;
-  --color-carnelian: #c04a34;
-  --color-destructive: #c04a34;
-  --color-destructive-foreground: #e8dcc4;
+  --color-obsidian: #141824;
+  --color-obsidian-raised: #1e2433;
+  --color-papyrus: #e8e4d8;
+  --color-papyrus-dim: #8a93a8;
+  --color-gold: #d4a017;
+  --color-gold-bright: #e6b82a;
+  --color-teal-bright: #7fa8d6;
+  --color-teal: #5b7fa6;
+  --color-teal-deep: #2a3f5f;
+  --color-carnelian: #c0392b;
+  --color-destructive: #c0392b;
+  --color-destructive-foreground: #e8e4d8;
 }
 
-/* ── Light theme ── */
 html.light {
   color-scheme: light;
-  --color-obsidian: #E8F4FD;
-  --color-obsidian-raised: #D6ECF9;
-  --color-papyrus: #000000;
-  --color-papyrus-dim: #333333;
-  --color-gold: #b8860b;
-  --color-gold-bright: #daa520;
-  --color-teal-bright: #008080;
-  --color-teal: #006666;
-  --color-teal-deep: #004d4d;
-  --color-carnelian: #b53b28;
-  --color-destructive: #b53b28;
-  --color-destructive-foreground: #E8F4FD;
+  --color-obsidian: #e8ecf4;
+  --color-obsidian-raised: #dce2ee;
+  --color-papyrus: #1a2030;
+  --color-papyrus-dim: #5a6478;
+  --color-gold: #a87a12;
+  --color-gold-bright: #c9a227;
+  --color-teal-bright: #2a5a8a;
+  --color-teal: #3a6a9a;
+  --color-teal-deep: #1a3a5a;
+  --color-carnelian: #b03020;
+  --color-destructive: #b03020;
+  --color-destructive-foreground: #e8ecf4;
 }
 
 body {
@@ -88,20 +73,12 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Visible keyboard focus everywhere — WCAG 2.1 AA, not optional. */
 :focus-visible {
   outline: 2px solid var(--color-gold-bright);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/*
-  Signature element: a reed-pen stroke that draws itself once, on load,
-  beneath the hero headline — Thoth's own instrument, and the one bold
-  animated moment on the page. pathLength="1" is set on the <path> in
-  JSX so this dasharray/dashoffset math works regardless of actual path
-  geometry.
-*/
 .scribe-stroke {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -114,7 +91,6 @@ body {
   }
 }
 
-/* Nav links reuse the same stroke motif as a simple underline-draw. */
 .stroke-underline {
   position: relative;
   text-decoration: none;

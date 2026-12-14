@@ -11,9 +11,9 @@
 import { auth } from "@/lib/auth";
 
 export async function requireOwnerSession() {
-  const session = await auth();
-  if (!session?.user || session.user.role !== "owner") {
-    return null;
-  }
-  return session;
+ const session = await auth();
+ if (!session?.user || session.user.role !== "owner") {
+ return null;
+ }
+ return session;
 }

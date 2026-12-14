@@ -9,15 +9,15 @@ const { Schema, model, models } = mongoose;
  * public sign-up route.
  */
 export interface IAdmin {
-  email: string;
-  passwordHash: string;
-  role: string;
+ email: string;
+ passwordHash: string;
+ role: string;
 }
 
 const adminSchema = new Schema<IAdmin>({
-  email: { type: String, required: true, unique: true, trim: true, lowercase: true },
-  passwordHash: { type: String, required: true },
-  role: { type: String, required: true, default: "owner", enum: ["owner"] },
+ email: { type: String, required: true, unique: true, trim: true, lowercase: true },
+ passwordHash: { type: String, required: true },
+ role: { type: String, required: true, default: "owner", enum: ["owner"] },
 });
 
 // Use the models pattern to avoid recompilation errors in Next.js hot reload

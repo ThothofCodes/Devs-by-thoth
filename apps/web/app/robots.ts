@@ -7,12 +7,12 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://devsbythoth.com";
  * fair game for crawling.
  */
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/admin"],
-    },
-    sitemap: `${SITE_URL}/sitemap.xml`,
-  };
+ return {
+ rules: {
+ userAgent: "*",
+ allow: "/",
+ disallow: ["/admin"],
+ },
+ sitemap: `${SITE_URL}/sitemap.xml`,
+ };
 }
