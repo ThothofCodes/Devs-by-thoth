@@ -1,8 +1,8 @@
 name: Deploy to AWS (OpenNext)
 
+# Run by hand until a real AWS deployment step exists. The final step only
+# prints a message, and an automatic run fails the push it belongs to.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Prevent concurrent deployments to the same environment
