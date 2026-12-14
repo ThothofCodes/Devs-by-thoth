@@ -14,56 +14,60 @@
   --font-body: var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-base), ui-monospace, monospace;
 
-  --color-obsidian: #11151f;
-  --color-obsidian-raised: #1a2030;
-  --color-papyrus: #ece6d9;
-  --color-papyrus-dim: #8d95a8;
+  /* Each colour points at a plain variable, so the html.dark and html.light
+     blocks can swap the same tokens. Literal values here would freeze the
+     dark palette into every utility class. */
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-raised: var(--obsidian-raised);
+  --color-papyrus: var(--papyrus);
+  --color-papyrus-dim: var(--papyrus-dim);
 
-  --color-gold: #d4a017;
-  --color-gold-bright: #e8bb3c;
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
 
-  --color-teal-bright: #8fb3da;
-  --color-teal: #5f86ad;
-  --color-teal-deep: #293d55;
+  --color-teal-bright: var(--teal-bright);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
 
-  --color-carnelian: #c0392b;
-  --color-destructive: #c0392b;
-  --color-destructive-foreground: #ece6d9;
+  --color-carnelian: var(--carnelian);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
 html.dark,
 html:not(.light) {
   color-scheme: dark;
-  --color-obsidian: #11151f;
-  --color-obsidian-raised: #1a2030;
-  --color-papyrus: #ece6d9;
-  --color-papyrus-dim: #8d95a8;
-  --color-gold: #d4a017;
-  --color-gold-bright: #e8bb3c;
-  --color-teal-bright: #8fb3da;
-  --color-teal: #5f86ad;
-  --color-teal-deep: #293d55;
-  --color-carnelian: #c0392b;
-  --color-destructive: #c0392b;
-  --color-destructive-foreground: #ece6d9;
+  --obsidian: #11151f;
+  --obsidian-raised: #1a2030;
+  --papyrus: #ece6d9;
+  --papyrus-dim: #8d95a8;
+  --gold: #d4a017;
+  --gold-bright: #e8bb3c;
+  --teal-bright: #8fb3da;
+  --teal: #5f86ad;
+  --teal-deep: #293d55;
+  --carnelian: #c0392b;
+  --destructive: #c0392b;
+  --destructive-foreground: #ece6d9;
 }
 
 html.light {
   color-scheme: light;
-  --color-obsidian: #e9edf3;
-  --color-obsidian-raised: #dbe1eb;
-  --color-papyrus: #171d2a;
-  --color-papyrus-dim: #57617a;
-  --color-gold: #a67c13;
-  --color-gold-bright: #bf9727;
-  --color-teal-bright: #35618f;
-  --color-teal: #4a76a4;
-  --color-teal-deep: #20415f;
-  --color-carnelian: #b03020;
-  --color-destructive: #b03020;
-  --color-destructive-foreground: #e9edf3;
+  --obsidian: #e9edf3;
+  --obsidian-raised: #dbe1eb;
+  --papyrus: #171d2a;
+  --papyrus-dim: #57617a;
+  --gold: #a67c13;
+  --gold-bright: #bf9727;
+  --teal-bright: #35618f;
+  --teal: #4a76a4;
+  --teal-deep: #20415f;
+  --carnelian: #b03020;
+  --destructive: #b03020;
+  --destructive-foreground: #e9edf3;
 }
 
 body {

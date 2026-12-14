@@ -11,7 +11,7 @@ export default function HomePage() {
  The No. 1 Dev-stop in the 254
  </p>
 
- <h1 className="mt-6 max-w-3xl font-display text-4xl font-black leading-[1.05] text-papyrus md:text-6xl">
+         <h1 className="mt-6 max-w-3xl font-display text-4xl font-black leading-[1.05] text-papyrus light:text-gold md:text-6xl">
  Thoth Of Codes writes the future in code.
  </h1>
 

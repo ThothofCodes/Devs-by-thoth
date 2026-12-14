@@ -74,10 +74,10 @@ export default function RootLayout({
  var bg = theme === 'light' ? '#e9edf3' : '#11151f';
  if (raw) {
  var c = JSON.parse(raw);
- root.style.setProperty('--color-obsidian', c.background);
- root.style.setProperty('--color-obsidian-raised', c.raised);
- root.style.setProperty('--color-papyrus', c.foreground);
- root.style.setProperty('--color-papyrus-dim', c.dimText);
+ root.style.setProperty('--obsidian', c.background);
+ root.style.setProperty('--obsidian-raised', c.raised);
+ root.style.setProperty('--papyrus', c.foreground);
+ root.style.setProperty('--papyrus-dim', c.dimText);
  bg = c.background;
  }
  if (meta) meta.setAttribute('content', bg);

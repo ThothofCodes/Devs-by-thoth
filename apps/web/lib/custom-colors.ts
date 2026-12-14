@@ -75,18 +75,18 @@ export function clearColors(theme: ThemeName): void {
 
 function setOverrides(colors: ThemeColors): void {
   const root = document.documentElement;
-  root.style.setProperty("--color-obsidian", colors.background);
-  root.style.setProperty("--color-obsidian-raised", colors.raised);
-  root.style.setProperty("--color-papyrus", colors.foreground);
-  root.style.setProperty("--color-papyrus-dim", colors.dimText);
+  root.style.setProperty("--obsidian", colors.background);
+  root.style.setProperty("--obsidian-raised", colors.raised);
+  root.style.setProperty("--papyrus", colors.foreground);
+  root.style.setProperty("--papyrus-dim", colors.dimText);
 }
 
 function clearOverrides(): void {
   const root = document.documentElement;
-  root.style.removeProperty("--color-obsidian");
-  root.style.removeProperty("--color-obsidian-raised");
-  root.style.removeProperty("--color-papyrus");
-  root.style.removeProperty("--color-papyrus-dim");
+  root.style.removeProperty("--obsidian");
+  root.style.removeProperty("--obsidian-raised");
+  root.style.removeProperty("--papyrus");
+  root.style.removeProperty("--papyrus-dim");
 }
 
 /**
