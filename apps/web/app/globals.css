@@ -14,21 +14,21 @@
   --font-body: var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-base), ui-monospace, monospace;
 
-  --color-obsidian: #141824;
-  --color-obsidian-raised: #1e2433;
-  --color-papyrus: #e8e4d8;
-  --color-papyrus-dim: #8a93a8;
+  --color-obsidian: #11151f;
+  --color-obsidian-raised: #1a2030;
+  --color-papyrus: #ece6d9;
+  --color-papyrus-dim: #8d95a8;
 
   --color-gold: #d4a017;
-  --color-gold-bright: #e6b82a;
+  --color-gold-bright: #e8bb3c;
 
-  --color-teal-bright: #7fa8d6;
-  --color-teal: #5b7fa6;
-  --color-teal-deep: #2a3f5f;
+  --color-teal-bright: #8fb3da;
+  --color-teal: #5f86ad;
+  --color-teal-deep: #293d55;
 
   --color-carnelian: #c0392b;
   --color-destructive: #c0392b;
-  --color-destructive-foreground: #e8e4d8;
+  --color-destructive-foreground: #ece6d9;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -36,41 +36,43 @@
 html.dark,
 html:not(.light) {
   color-scheme: dark;
-  --color-obsidian: #141824;
-  --color-obsidian-raised: #1e2433;
-  --color-papyrus: #e8e4d8;
-  --color-papyrus-dim: #8a93a8;
+  --color-obsidian: #11151f;
+  --color-obsidian-raised: #1a2030;
+  --color-papyrus: #ece6d9;
+  --color-papyrus-dim: #8d95a8;
   --color-gold: #d4a017;
-  --color-gold-bright: #e6b82a;
-  --color-teal-bright: #7fa8d6;
-  --color-teal: #5b7fa6;
-  --color-teal-deep: #2a3f5f;
+  --color-gold-bright: #e8bb3c;
+  --color-teal-bright: #8fb3da;
+  --color-teal: #5f86ad;
+  --color-teal-deep: #293d55;
   --color-carnelian: #c0392b;
   --color-destructive: #c0392b;
-  --color-destructive-foreground: #e8e4d8;
+  --color-destructive-foreground: #ece6d9;
 }
 
 html.light {
   color-scheme: light;
-  --color-obsidian: #e8ecf4;
-  --color-obsidian-raised: #dce2ee;
-  --color-papyrus: #1a2030;
-  --color-papyrus-dim: #5a6478;
-  --color-gold: #a87a12;
-  --color-gold-bright: #c9a227;
-  --color-teal-bright: #2a5a8a;
-  --color-teal: #3a6a9a;
-  --color-teal-deep: #1a3a5a;
+  --color-obsidian: #e9edf3;
+  --color-obsidian-raised: #dbe1eb;
+  --color-papyrus: #171d2a;
+  --color-papyrus-dim: #57617a;
+  --color-gold: #a67c13;
+  --color-gold-bright: #bf9727;
+  --color-teal-bright: #35618f;
+  --color-teal: #4a76a4;
+  --color-teal-deep: #20415f;
   --color-carnelian: #b03020;
   --color-destructive: #b03020;
-  --color-destructive-foreground: #e8ecf4;
+  --color-destructive-foreground: #e9edf3;
 }
 
 body {
   background-color: var(--color-obsidian);
   color: var(--color-papyrus);
   font-family: var(--font-body);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 :focus-visible {

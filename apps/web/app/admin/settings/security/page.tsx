@@ -125,7 +125,7 @@ export default function SecuritySettingsPage() {
         Appearance
       </h1>
       <p className="mt-2 text-sm text-papyrus-dim">
-        Customize how the site looks in light mode
+        Customize the light and dark palettes
       </p>
 
       <div className="mt-8">
