@@ -89,9 +89,9 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col transition-colors duration-300">
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 opacity-[0.10] mix-blend-multiply brightness-0 dark:opacity-[0.10] dark:mix-blend-screen dark:brightness-100"
+          className="pointer-events-none fixed inset-0 z-0 opacity-[0.16] [filter:brightness(0)] dark:opacity-[0.13] dark:[filter:brightness(1.6)]"
           style={{
-            backgroundImage: "url('/logo-mark.png')",
+            backgroundImage: "url('/logo-mark-ghost.png')",
             backgroundRepeat: "no-repeat",
             backgroundPosition: "center",
             backgroundSize: "40vmin",
