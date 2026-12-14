@@ -7,5 +7,5 @@ export default defineConfig([
   ...baseConfig,
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".open-next/**", "next-env.d.ts"]),
 ]);

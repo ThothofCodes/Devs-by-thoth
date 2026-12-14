@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
  * OpenNext build script for monorepo setup.
- * This script invokes the OpenNext build process programmatically,
- * since @opennextjs/aws v4 doesn't ship CLI binaries.
+ *
+ * The package ships a programmatic `build` function at dist/build.js, so we
+ * import the file path directly. The bare "@opennextjs/aws/build" specifier
+ * resolves to a directory, which Node's ESM loader refuses.
  */
-import { build } from "@opennextjs/aws/build";
+import { build } from "@opennextjs/aws/build.js";
 
 try {
   await build();
 } catch (err) {
+  console.error("OpenNext build failed:", err);
   process.exit(1);
 }
