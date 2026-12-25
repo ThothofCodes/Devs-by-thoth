@@ -11,7 +11,7 @@ const buttonVariants = cva(
  // The "cartouche" treatment, gold fill with a hairline inset ring,
  // echoing the oval frame Egyptian scribes carved around a name.
          primary:
-          "bg-gold text-obsidian shadow-sm hover:bg-gold-bright",
+          "bg-gold text-ink shadow-sm hover:bg-gold-hover",
  ghost:
  "border border-papyrus-dim/40 text-papyrus hover:border-gold hover:text-gold-bright",
  },

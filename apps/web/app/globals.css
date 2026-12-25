@@ -24,6 +24,8 @@
 
   --color-gold: var(--gold);
   --color-gold-bright: var(--gold-bright);
+  --color-gold-hover: var(--gold-hover);
+  --color-ink: var(--ink);
 
   --color-teal-bright: var(--teal-bright);
   --color-teal: var(--teal);
@@ -32,6 +34,7 @@
   --color-carnelian: var(--carnelian);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -46,6 +49,8 @@ html:not(.light) {
   --papyrus-dim: #8d95a8;
   --gold: #d4a017;
   --gold-bright: #e8bb3c;
+  --gold-hover: #e8bb3c;
+  --ink: #11151f;
   --teal-bright: #8fb3da;
   --teal: #5f86ad;
   --teal-deep: #293d55;
@@ -61,13 +66,17 @@ html.light {
   --papyrus: #171d2a;
   --papyrus-dim: #57617a;
   --gold: #a67c13;
-  --gold-bright: #bf9727;
-  --teal-bright: #35618f;
-  --teal: #4a76a4;
+  --gold-bright: #6b4d06;
+  --gold-hover: #b88e1c;
+  --ink: #11151f;
+  --teal-bright: #2f5378;
+  --teal: #3b6189;
   --teal-deep: #20415f;
   --carnelian: #b03020;
   --destructive: #b03020;
   --destructive-foreground: #e9edf3;
+  --ink: #11151f;
+  --gold-hover: #b98b16;
 }
 
 body {

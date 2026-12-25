@@ -69,7 +69,7 @@ export function ColorPicker() {
             onClick={() => setTarget(mode)}
             className={`rounded-md px-4 py-1.5 text-xs font-medium capitalize transition-colors ${
               target === mode
-                ? "bg-gold text-obsidian"
+                ? "bg-gold text-ink"
                 : "text-papyrus-dim hover:text-papyrus"
             }`}
           >

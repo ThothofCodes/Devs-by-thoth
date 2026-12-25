@@ -25,8 +25,8 @@ const STATUS_META: Record<
  dot: "bg-teal-bright",
  },
  delivered: {
- label: "Delivered",
- color: "text-gold",
+     label: "Delivered",
+    color: "text-gold-bright",
  dot: "bg-gold",
  },
  "active-dev": {
@@ -91,7 +91,7 @@ export default function WorkPage() {
  {/* ── Featured ─────────────────────────────────────── */}
  {FEATURED_CASE_STUDIES.length > 0 && (
  <section className="mt-20">
- <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-gold">
+         <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-gold-bright">
  Featured
  </h2>
  <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -104,7 +104,7 @@ export default function WorkPage() {
 
  {/* ── Full catalog ─────────────────────────────────── */}
  <section className="mt-20">
- <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-gold">
+         <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-gold-bright">
  Full catalog
  </h2>
 
